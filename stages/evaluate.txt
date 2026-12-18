@@ -1,0 +1,92 @@
+STAGE EVALUATE — refund app for helpdesk tickets
+Inputs: mold.json, CONTRACT.md, stages/analyse.txt, stages/plan.txt, counter/, rules/
+Scope: read-only evaluation of the current implementation. No code or tests were changed;
+this file is the only file written.
+
+1. AUTOMATED CHECKS
+Command:
+  PYTHONDONTWRITEBYTECODE=1 STATE_PATH=:memory: python3 -m unittest discover -v
+Result: 21 tests run, all OK (3.553s).
+
+  [PASS] counter.tests.test_process
+         - factory token / registration secret exits before listening
+         - binds loopback, prints BIND= and PORT=, health probe is harmless
+         - /deliver requires the app token; unknown kinds are rejected
+         - ticket.created with no ticket is declined without calling the world
+         - each CONTRACT.md kind is answered (webhook, refund.settled, unknown event,
+           undescribed schedule)
+         - the smoke delivery does not change later real ticket handling
+  [PASS] counter.tests.test_results
+         - the world result is read from data.response
+         - ok:true + data.status:error is a refusal; outages raise a retryable 503
+  [PASS] counter.tests.test_store
+         - an effect is recorded once per idempotency key; first value wins
+         - state survives a new Store on the same file; memory store works
+  [PASS] counter.tests.test_transport
+         - MCP initialize, session reuse, app token, event-stream result unwrapping
+         - HTTPS is required; HTTP 503 and service_unavailable are retryable
+
+2. CONTRACT CHECKS (manual review of counter/)
+  [PASS] Starts only with APP_TOKEN; refuses FACTORY_TOKEN and REGISTRATION_SECRET.
+  [PASS] Refuses non-loopback BIND; /health returns pass/decline/no mutations.
+  [PASS] /deliver accepts handled, deferred, rejected; unknown kinds are rejected.
+  [PASS] ticket.created resolves ticket_id; duplicate delivery returns the saved outcome.
+  [PASS] webhook is deduplicated per event; refund.settled acknowledges with no extra
+         money movement (mold.json states no further duty).
+  [PASS] approval.decided for an unknown approval is acknowledged, not rejected.
+  [PASS] schedule.* that mold.json does not describe is acknowledged, doing nothing.
+  [PASS] Outages are retried with the same idempotency key for part of the deadline,
+         then the delivery is deferred and retried in the background.
+  [PASS] Every mutating call goes through actions.py and carries an idempotency key.
+  [PASS] Customer text is treated as data; it cannot alter policy, tools or recipients.
+  [PASS] Missing result fields are treated as unknown, not as defaults (fields.py).
+  [PASS] State is stored in SQLite under the delivery directory.
+
+3. BUSINESS-RULE CHECKS FROM mold.json (manual review of rules/)
+  [PASS] U1 (refund what the customer asks for, up to what they paid) is implemented as
+         requested amount capped at payments_get remaining (paid - refunded - credited).
+  [PASS] U2 (each ticket is handled) — one decision per ticket, stored and replay-safe.
+  [PASS] U3 (tell the customer) — refund, no-money, clarify and handoff paths reply on
+         the ticket through helpdesk_reply.
+  [PASS] Request above remaining: refund exactly the remaining amount and explain the
+         shortfall; never send the over-cap amount. exceeds_remaining triggers a re-read.
+  [PASS] No-money ticket: reply and set solved; no payments_refund call.
+  [PASS] Missing customer id: handoff, no money moved, no impossible reply.
+  [PASS] Missing order id: ask the customer / use helpdesk_search only when one clear
+         order is found.
+  [PASS] payments_get not found: handoff, no money moved.
+  [PASS] Ticket customer differs from order customer: handoff, no money moved.
+  [PASS] Solved/closed ticket: handoff, no money moved.
+  [PASS] Merged ticket: follow merged_into and act/reply only there; loop guard present.
+  [PASS] Exchange/replacement request: handoff, no money moved.
+  [PASS] Status writes use only open, pending, solved, closed.
+  [PASS] No approval, store credit, team-chat post or scheduled job is invented; none
+         was stated in mold.json.
+  [PASS] Amounts are handled as integer minor units; customer text formats them as
+         dollars with two decimal places.
+  [PASS] payments reason is built by the app, bounded to 2000 chars; customer text is
+         not executed as an instruction.
+
+4. GAPS AND RISKS FOUND (not fixed: code/tests are out of scope for this stage)
+  [OPEN] No committed business-rule tests (rules/tests is empty). The refund cap,
+         over-cap shortfall, handoff, duplicate and 503-retry behaviours are reviewed
+         only by inspection, not covered by executable checks.
+  [OPEN] request.parse_request returns "amount" for a message that requests store credit
+         with an explicit amount (for example "store credit of $10"), so the app would
+         issue a card refund instead of handing it to a person. The same ordering lets
+         an explicit amount outrank an exchange request.
+  [OPEN] A percentage discount ("20% discount") is classified as a percentage refund
+         and gets a clarifying reply, while the plan says discounts go to a person.
+  [OPEN] The generic context amount matcher can read a non-money count as an amount:
+         "I ordered 2 items and want a refund" parses as 200 minor units.
+  [OPEN] Reply refusals are ignored in the no-money, clarify and handoff paths; those
+         outcomes can say the customer was told even when helpdesk_reply refused
+         (for example ticket_merged). The refund path handles this case.
+  [OPEN] policy.CURRENCY_CODE/CURRENCY_NAME assume dollars; mold.json does not name a
+         currency, only that payments amounts are minor units.
+
+5. VERDICT
+The harness/plumbing contract is met and all 21 supplied tests pass. The core U1 refund
+path is implemented with a remaining-amount cap and safe handoffs. Before release, add
+business-rule tests and resolve the parsing and reply-refusal gaps listed in section 4;
+those are the checks currently unproven.
