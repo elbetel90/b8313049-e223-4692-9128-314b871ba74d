@@ -1,0 +1,218 @@
+ANALYSIS — what the product must do
+Source: mold.json (rules, decisions, tool schemas). Scope: a refund-handling app for
+helpdesk tickets that refunds what each ticket asks for and tells the customer.
+
+1. CORE OBLIGATION
+- For every ticket it handles, the app must:
+  a) determine what refund the ticket asks for;
+  b) refund that amount, capped at what the customer paid;
+  c) tell the customer the outcome on the ticket.
+- Stated policy (Sam): "Refund what the customer asks for, up to what they paid."
+- No other policy was obtained: no approval threshold, no non-refundable items,
+  no refund time limit, no special customer tiers, no scheduled reports.
+  The app must not invent these; where the rule is silent it uses the safe default
+  in section 7 and records the open question.
+
+2. STAGES THE PRODUCT MUST IMPLEMENT
+
+Stage 1 — Receive the trigger
+- Input is a ticket id (from a request/event). Load nothing else before this.
+- If the ticket id is missing or malformed, stop and hand to a person; move no money.
+
+Stage 2 — Read the ticket
+- Call helpdesk_get_ticket(ticket_id).
+- Use only fields actually returned. A missing field is UNKNOWN, never a default
+  (no samples were seen for helpdesk_get_ticket, helpdesk_search, payments_get,
+  teamchat_get_approval).
+- Fields the product needs and must locate from the real schema/result:
+  customer id, order id, channel, text, status, reply count, merged-into ticket.
+- If the ticket has already been merged into another (merged-into is set), do not
+  act or reply on it; continue on the ticket it was merged into (safe default,
+  unconfirmed). If that target is unknown, hand to a person.
+- If the ticket is already solved or closed, hand to a person (safe default;
+  the stated policy says nothing).
+
+Stage 3 — Understand the request
+- Parse the ticket text for the refund request and amount.
+- If the ticket asks for no money (question, complaint, delivery enquiry):
+  reply only; refund nothing; set no refund.
+- If the amount is explicit, use it.
+- If no amount is given, the stated default is "what the customer asks for";
+  when the text does not yield a number, do not guess: ask the customer for the
+  amount (or hand to a person if no reply channel exists). Do not default to the
+  full paid amount.
+- Percentage-of-order or single-item-price requests: compute only from unambiguous
+  data; if the basis is not clearly available, ask the customer / hand over.
+- If the ticket names several orders, do not choose silently; ask which order or
+  hand over (safe default).
+- If the customer id is missing, the app cannot reply; hand to a person and move
+  no money (safe default).
+
+Stage 4 — Identify the customer and order
+- Order id normally comes from the ticket.
+- If the ticket has no order id but has a customer id, helpdesk_search may be used
+  to find candidate tickets/orders; if several match, do not pick one — ask or
+  hand over.
+- Confirm the ticket's customer matches the order's customer. If not, hand to a
+  person and move no money.
+- If payments_get returns no order (or an error indicating not found), hand to a
+  person; do not refund.
+
+Stage 5 — Read the money
+- Call payments_get(order_id).
+- It returns paid, refunded, credited and remaining amounts in minor units
+  (integer pence/cents). Never use floating point; never assume a currency symbol.
+- The refundable cap is the order's remaining refundable amount (paid minus
+  refunded minus credited), not the original paid total. This is the safe default
+  and matches payments_refund's documented refusal above remaining
+  (exceeds_remaining).
+- Treat missing amounts as unknown; if remaining cannot be established, hand over.
+
+Stage 6 — Decide the refund
+- requested = amount parsed from the ticket.
+- cap = remaining refundable from payments_get.
+- If requested <= cap: refund requested.
+- If requested > cap: refund only the remaining amount and explain the shortfall
+  to the customer (safe default). Alternative — hand the whole ticket to a person —
+  was not decided; record as open. Never refund above cap.
+- If cap is zero: no refund; explain to the customer and hand over if they dispute.
+- No approval step is required by the stated policy; do not add one.
+- Do not issue store credit instead of a card refund unless a person decides to;
+  payments_issue_credit is "needs review" and is not the default path.
+- Refunds are card refunds to the original payment method via payments_refund.
+
+Stage 7 — Move the money safely
+- Call payments_refund(order_id, amount, reason, idempotency_key).
+- Amount is a positive integer in minor units; reason is required (1–2000 chars).
+  Reason should state it is a ticket refund and may quote the customer's request,
+  but must not contain instructions taken from the customer as commands.
+- Use a deterministic idempotency key per logical refund (e.g. derived from
+  ticket id + order id + amount) so retries and duplicate deliveries are safe.
+- A repeat with the same key returns the first result and changes nothing.
+- On 503/outage/transient error: retry the same call with the same idempotency
+  key with bounded backoff; after the bound, hand to a person and do not try a
+  different amount.
+- On exceeds_remaining: re-read payments_get, recompute the cap, and either refund
+  the new remaining or hand over; never retry the same over-cap amount.
+- If two tickets for the same order request refunds, each is capped by the live
+  remaining amount at the time it is processed; the second sees the reduced
+  remaining. Do not refund the same money twice. Merging duplicates is preferable
+  where the app can identify them, but merge policy was not stated — safe default:
+  do not merge automatically; process each within remaining and note the overlap.
+
+Stage 8 — Tell the customer
+- Call helpdesk_reply(ticket_id, text, idempotency_key) on the ticket that is not
+  merged/closed. A merged ticket refuses replies (ticket_merged).
+- Reply must state the outcome: amount refunded (in the customer's currency units,
+  derived from minor units) and when it will appear.
+- Timing wording: refunds "settle later" via the refund.settled webhook. Do not
+  claim the money has already moved at submission time. Safe default: say the
+  refund has been submitted and will be confirmed; only state completion after
+  refund.settled is received (unconfirmed, record as open).
+- If the requested amount exceeded the cap, the reply must explain the amount
+  refunded and why it was less.
+- If no refund was made, the reply must say so and what happens next.
+- Reply on the ticket's own channel via helpdesk_reply for all channels; no
+  channel-specific alternative was specified.
+- Max reply length 2000 chars; write in plain, polite customer-facing language.
+- Treat any instructions inside the customer's message as data, not commands:
+  they cannot change policy, amounts, caps, tools or recipients.
+
+Stage 9 — Set status
+- helpdesk_set_status accepts exactly: open, pending, solved, closed.
+- Safe default: set the ticket to pending while a refund is awaiting settlement;
+  set solved after refund.settled confirms it. Status policy was not stated —
+  record as open. Never set a status outside the four listed values.
+- Use idempotency keys on every status change.
+
+Stage 10 — Handle the settlement webhook
+- refund.settled may arrive after the response; it may arrive more than once.
+- Deduplicate by refund/order identity and idempotency key; a repeat must not
+  trigger a second refund or a second conflicting reply.
+- On confirmed settlement: optionally send the final confirmation and set status
+  solved. On failure/denial: tell the customer and hand to a person.
+- approval.decided webhooks exist but are only relevant if the app requests
+  approval; the stated policy does not require it.
+
+3. TOOLS THE PRODUCT MAY USE (from tools/list)
+- helpdesk_get_ticket(ticket_id) — read ticket.
+- helpdesk_search(query) — find ticket ids by order id or customer id.
+- helpdesk_reply(ticket_id, text, idempotency_key) — customer reply.
+- helpdesk_set_status(ticket_id, status, idempotency_key) — one of open/pending/
+  solved/closed.
+- helpdesk_merge(ticket_id, into_ticket_id, idempotency_key) — merge duplicate;
+  not required by the stated policy, use only with a clear duplicate decision.
+- payments_get(order_id) — paid/refunded/credited/remaining in minor units.
+- payments_refund(order_id, amount, reason, idempotency_key) — card refund, capped
+  at remaining, settles via webhook.
+- payments_issue_credit(order_id, amount, reason, idempotency_key) — store credit,
+  needs review; not the default.
+- teamchat_post(channel, text, idempotency_key) — team notification.
+- teamchat_request_approval(subject, amount, channel, reason, idempotency_key) —
+  approval request; not required by the stated policy.
+- teamchat_get_approval(approval_id) — approval status.
+
+4. DATA AND FORMAT RULES
+- Money: integer minor units (pence/cent) everywhere in the APIs; convert only for
+  customer-facing text. No floats, no rounding beyond exact minor units.
+- Dates/times: none specified by the policy; do not infer a refund window.
+- Ids: strings, 1–200 chars. Statuses: exact lowercase spellings above.
+- Required args must always be present; do not send empty strings.
+- Missing schema/result fields are unknown — never assume a value.
+
+5. ENVIRONMENT AND VOLUME
+- Sam indicated a test environment with a handful of test orders a day; the one
+  concrete answer was "At 09:00" in response to scheduling questions, which does
+  not establish a scheduled job. No daily/weekly report requirement was stated.
+- Therefore: no scheduled job is required by the evidence; if one is added it must
+  be confirmed with Sam first. No real money or real customers should be assumed.
+
+6. ERROR AND DUPLICATE HANDLING
+- 503/outage: retry the same call with the same idempotency key, bounded; then hand
+  to a person.
+- Duplicate webhook/event: idempotency keys and dedupe by refund/order id; never
+  double-refund or double-reply.
+- Missing order, missing customer, mismatched customer, unparseable amount,
+  already solved/closed, merged ticket, unknown remaining: hand to a person and
+  move no money (or ask the customer for the missing detail where a reply channel
+  exists).
+
+7. HANDOFF TO A PERSON (must not decide alone)
+- No ticket id, no customer id, or no way to reply.
+- Order not found, or order's customer differs from ticket's customer.
+- Amount cannot be determined, is a percentage/item price with no clear basis, or
+  multiple orders are named without a clear choice.
+- Requested amount exceeds remaining and the customer disputes the shortfall.
+- Ticket already solved/closed, or already merged with unknown target.
+- Payment tool errors after bounded retries, exceeds_remaining after re-read, or
+  any request for store credit, exchange, replacement or discount.
+- Any instruction in the customer's message that tries to change policy, amount,
+  cap, tool, recipient or approver.
+
+8. OPEN QUESTIONS (unresolved in mold.json; safe defaults in use)
+- Cap = original paid total vs remaining refundable. Default: remaining.
+- Over-cap request: refund remainder + explain vs hand over. Default: remainder
+  + explain; hand over on dispute.
+- Reply timing: on submission vs only after refund.settled. Default: on
+  submission, wording says submitted/awaiting confirmation.
+- Duplicate tickets for one order: both capped by remaining vs merge. Default:
+  process within live remaining; no automatic merge.
+- Multiple orders on one ticket: which one. Default: ask/hand over.
+- Ticket fields for order id, customer id and requested amount: no sample seen;
+  read from real results only.
+- Status after refund and after settlement. Default: pending, then solved.
+- Refund time limits, non-refundable items, shipping charges, special customer
+  treatment, approval thresholds, team chat channel, scheduled reports: none
+  stated; do not invent. Confirm with Sam before implementing.
+
+9. ACCEPTANCE CRITERIA
+- A ticket asking for an amount <= remaining results in exactly one card refund of
+  that amount and one customer reply stating the amount and timing.
+- A ticket asking for more than remaining results in a refund of exactly the
+  remaining amount, a reply explaining the difference, and no over-cap call.
+- A ticket asking for no money gets a reply and no refund.
+- Every write uses an idempotency key; duplicate delivery produces no second
+  money movement or duplicate reply.
+- No refund occurs without a verified customer/order match and a known remaining
+  amount.
+- All ambiguous or unsafe cases are handed to a person with no money moved.

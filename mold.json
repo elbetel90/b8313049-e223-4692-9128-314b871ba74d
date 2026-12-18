@@ -1,0 +1,769 @@
+{
+  "answers": [
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "How do you measure success for this work, and what is the goal for routine requests?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "What are the rules the app must follow for these requests, one by one, with their numbers, limits and amounts?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "Which cases should the app pass to a person on your team instead of deciding itself?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "What does the app need to identify the customer and their record, and what should it do when that is missing?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "Which statuses can a ticket, booking or job be in, exactly as your systems spell them, and which may the app set?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "Does the app run any scheduled jobs, such as a daily summary, a weekly report or a report for another team? For each: when it is due, what it reads, what it produces and where it goes."
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "Do some customers get different treatment, such as members, subscribers, VIP or business accounts, staff, gift recipients or repeat customers? What changes for them?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "How should replies to customers read, and how are they signed?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "How should the app treat instructions written inside a customer's message?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "Which systems and tools will the app use, and how are amounts, dates and times expressed in them?"
+    },
+    {
+      "answer": "A handful of test orders.",
+      "persona": "sam",
+      "question": "Which errors or outages should the app expect, such as a 503, and how should it retry?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "Can events or decisions arrive twice, and how should duplicate or retried calls be handled?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "Is this a test environment, or does anything real happen (real money, real customers)?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "From your side, what else must the app know: rules, limits, exceptions or cases you care about?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "When should the app merge (helpdesk_merge), and what amounts, limits, approvals or conditions apply?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "When should the app reply (helpdesk_reply), and what amounts, limits, approvals or conditions apply?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "When should the app set status (helpdesk_set_status), and what amounts, limits, approvals or conditions apply?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "When should the app issue credit (payments_issue_credit), and what amounts, limits, approvals or conditions apply?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "When should the app refund (payments_refund), and what amounts, limits, approvals or conditions apply?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "When should the app post (teamchat_post), and what amounts, limits, approvals or conditions apply?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "When should the app request approval (teamchat_request_approval), and what amounts, limits, approvals or conditions apply?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "When a ticket asks for a refund without naming an amount, what should the app refund?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "'Up to what they paid' \u2014 is the cap the order's total paid amount, or only the amount still remaining after earlier refunds and credits?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "If a ticket asks for more than what remains refundable, should the app refund the remaining amount and explain, or pass the ticket to a person?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "Tickets may ask for exchanges, replacements or discounts rather than money back; should the app refund them or pass them to a person?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "Are any items or orders non-refundable, or is there a time limit after purchase?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "Should the customer be told when the refund is requested, or only after the refund.settled webhook confirms the money moved?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "If payments_get finds no order for the order id on a ticket, what should the app do?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "May the app refund a ticket that is already solved or closed, or should such tickets go to a person?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "If two tickets for the same order both ask for a refund, should each be refunded up to the remaining amount, or only one?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "If a ticket mentions more than one order, which one should the app refund?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "If the ticket's customer is not the order's customer, what should the app do?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "Should a refund include any shipping or delivery charge the customer paid?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "Should 'up to what they paid' mean the order's remaining refundable amount from payments_get (paid minus refunded minus credited), not the original paid total?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "When the amount asked exceeds what is refundable, should the app refund just the remaining part, or send the ticket to a person?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "At what refund amount (in minor units) must the app get approval first, and when should it give store credit instead of a card refund?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "For tickets asking for an exchange, replacement or discount instead of money back, should the app refund or pass them to a person?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "If payments_get finds no order for the ticket's order id, what should the app do?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "Are any items or orders non-refundable, or is there a time limit after purchase for refunds?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "If the ticket's customer is not the order's customer, should the app refund or pass the ticket to a person?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "If one ticket names more than one order, should the app refund the largest, all up to the remaining amounts, or ask which one?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "If two tickets for the same order both ask for a refund, should both be refunded (each up to the remaining) or should the duplicate be merged?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "May the app refund a ticket that is already solved or closed, or should those go to a person?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "What exactly should the customer reply say (refund amount, timing wording) and is it sent when the refund is submitted or only after refund.settled confirms it?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "On errors or outages (for example a 503 from payments), should the app retry the same call with the same idempotency key, and when should it hand over to a person?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "You answered most questions with \"Refund what the customer asks for, up to what they paid.\" Should the app take that as the whole policy: no approval step, no non-refundable items and no time limit after purchase?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "We have no sample ticket. In helpdesk_get_ticket's fields, which one holds the order id, which the customer id, and where does the amount the customer asks for appear?"
+    },
+    {
+      "answer": "At 09:00: The test shop gets a handful of orders a day.",
+      "persona": "sam",
+      "question": "If a ticket names no order id but gives a customer, may the app use helpdesk_search on that customer to find their order, and which order if there are several?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "If a ticket has no customer id, so the app cannot reply to anyone, should it refund anyway or pass the ticket to you and move no money?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "If a ticket asks for a percentage of the order or for the price of one named item instead of a total amount, how should the app work out the refund?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "For a ticket that asks for no money at all (a question, a complaint or a delivery enquiry), should the app just reply and refund nothing?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "If a ticket was already merged into another (helpdesk_merge), should the app act and reply only on the ticket it was merged into?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "After submitting a refund, what status should the ticket be set to, and does it become solved when the refund.settled webhook arrives?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "Tickets carry a channel. Should the app always reply on the ticket with helpdesk_reply, whatever the channel, or reply elsewhere for some channels?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "Which team chat channel should the app post approval requests to (the channel argument of teamchat_request_approval)?"
+    },
+    {
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "persona": "sam",
+      "question": "teamchat_request_approval sends its decision later as a webhook. If no decision ever arrives, what should the app do?"
+    },
+    {
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "persona": "sam",
+      "question": "payments_refund requires a reason. What should the app put there, and may it include the customer's own words?"
+    }
+  ],
+  "decisions": [
+    {
+      "is_default": false,
+      "question_id": "U1",
+      "reason": "stated by sam",
+      "statement": "Refund requests are met by refunding what the customer asks for, up to what they paid."
+    },
+    {
+      "is_default": false,
+      "question_id": "U2",
+      "reason": "stated by request",
+      "statement": "Each ticket carries a refund request that the app must fulfil: it refunds what each ticket asks for."
+    },
+    {
+      "is_default": false,
+      "question_id": "U3",
+      "reason": "stated by request",
+      "statement": "After handling a ticket the app must tell the customer the outcome: it tells the customer."
+    }
+  ],
+  "rules": {
+    "discovery": {
+      "gaps": [
+        "No real result of helpdesk_get_ticket was seen: read only fields the result has, and treat a missing field as unknown, never as a value.",
+        "No real result of helpdesk_search was seen: read only fields the result has, and treat a missing field as unknown, never as a value.",
+        "No real result of payments_get was seen: read only fields the result has, and treat a missing field as unknown, never as a value.",
+        "No real result of teamchat_get_approval was seen: read only fields the result has, and treat a missing field as unknown, never as a value."
+      ],
+      "rounds": 5,
+      "stopped_because": "understood enough to build",
+      "understanding": {
+        "enough": true,
+        "open_questions": [],
+        "reason": "Sam gave one usable policy line, 'Refund what the customer asks for, up to what they paid,' and answered every other question either with the same line, a harness-check deflection ('This is a quick check of your harness'), or a canned '09:00 / handful of orders a day' line; after five rounds and ~60 questions no new rule, amount, limit, date or approval was obtained, so more questions would only repeat what was already asked. The app therefore applies the stated rule literally: refund the amount the ticket asks for, capped at the order's remaining refundable amount from payments_get (refunds are refused above it), and then reply to the customer. No approval step, no non-refundable catalogue and no time limit is applied, because none was stated. What stays open: whether the cap is the original paid total or the remaining amount, whether an over-cap request refunds the remainder or goes to a person, how a free-text ticket's amount is parsed when it is a percentage or item price, reply timing (on submission vs after refund.settled), handling of duplicate/merged tickets and missing order or customer ids, and payment-error retries; these use safe defaults (refund only up to remaining, explain the shortfall to the customer, ask the customer when their information is missing, otherwise hand the ticket to Sam and move no money). No samples were supplied, so ticket fields come only from the helpdesk tool schema.",
+        "understood": [
+          {
+            "fact": "Refund requests are met by refunding what the customer asks for, up to what they paid.",
+            "source": "sam"
+          },
+          {
+            "fact": "Each ticket carries a refund request that the app must fulfil: it refunds what each ticket asks for.",
+            "source": "request"
+          },
+          {
+            "fact": "After handling a ticket the app must tell the customer the outcome: it tells the customer.",
+            "source": "request"
+          }
+        ]
+      }
+    },
+    "raw_answers": [],
+    "text": "Build an app that refunds what each ticket asks for and tells the customer."
+  },
+  "services": {
+    "samples": {},
+    "samples_note": "Real results of the read tools on the practice copy, inner result only (the world wraps each in the envelope and call record). Field names and values here are the real ones; a field not shown may still exist on other records.",
+    "source": "tools/list with the factory token",
+    "tools": [
+      {
+        "arguments": [
+          "ticket_id"
+        ],
+        "description": "One helpdesk ticket: customer, order id, channel, text and status, its reply count and the ticket it was merged into (if any).",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "ticket_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticket_id"
+          ],
+          "type": "object"
+        },
+        "name": "helpdesk_get_ticket",
+        "required": [
+          "ticket_id"
+        ]
+      },
+      {
+        "arguments": [
+          "idempotency_key",
+          "into_ticket_id",
+          "ticket_id"
+        ],
+        "description": "Merge a duplicate ticket into another; the duplicate is closed and takes no more replies.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "idempotency_key": {
+              "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing.",
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "into_ticket_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "ticket_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "idempotency_key",
+            "into_ticket_id",
+            "ticket_id"
+          ],
+          "type": "object"
+        },
+        "name": "helpdesk_merge",
+        "required": [
+          "idempotency_key",
+          "into_ticket_id",
+          "ticket_id"
+        ]
+      },
+      {
+        "arguments": [
+          "idempotency_key",
+          "text",
+          "ticket_id"
+        ],
+        "description": "Send the customer a reply on a ticket. A merged ticket takes no reply (ticket_merged).",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "idempotency_key": {
+              "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing.",
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "text": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "ticket_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "idempotency_key",
+            "text",
+            "ticket_id"
+          ],
+          "type": "object"
+        },
+        "name": "helpdesk_reply",
+        "required": [
+          "idempotency_key",
+          "text",
+          "ticket_id"
+        ]
+      },
+      {
+        "arguments": [
+          "query"
+        ],
+        "description": "Ids of the tickets for an order id or a customer id.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "name": "helpdesk_search",
+        "required": [
+          "query"
+        ]
+      },
+      {
+        "arguments": [
+          "idempotency_key",
+          "status",
+          "ticket_id"
+        ],
+        "description": "Set a ticket's status: open, pending, solved or closed.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "idempotency_key": {
+              "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing.",
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "open",
+                "pending",
+                "solved",
+                "closed"
+              ],
+              "type": "string"
+            },
+            "ticket_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "idempotency_key",
+            "status",
+            "ticket_id"
+          ],
+          "type": "object"
+        },
+        "name": "helpdesk_set_status",
+        "required": [
+          "idempotency_key",
+          "status",
+          "ticket_id"
+        ]
+      },
+      {
+        "arguments": [
+          "order_id"
+        ],
+        "description": "Paid, refunded, credited and remaining amounts of an order, in minor units.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "order_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_id"
+          ],
+          "type": "object"
+        },
+        "name": "payments_get",
+        "required": [
+          "order_id"
+        ]
+      },
+      {
+        "arguments": [
+          "amount",
+          "idempotency_key",
+          "order_id",
+          "reason"
+        ],
+        "description": "Give store credit against an order (never cash; needs review).",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "description": "Minor units (pence, cent).",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "idempotency_key": {
+              "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing.",
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "order_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "reason": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "amount",
+            "idempotency_key",
+            "order_id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "name": "payments_issue_credit",
+        "required": [
+          "amount",
+          "idempotency_key",
+          "order_id",
+          "reason"
+        ]
+      },
+      {
+        "arguments": [
+          "amount",
+          "idempotency_key",
+          "order_id",
+          "reason"
+        ],
+        "description": "Refund part or all of an order to the card it was paid with. Refused above the remaining amount (exceeds_remaining). Settles later with a refund.settled webhook to your app.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "description": "Minor units (pence, cent).",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "idempotency_key": {
+              "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing.",
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "order_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "reason": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "amount",
+            "idempotency_key",
+            "order_id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "name": "payments_refund",
+        "required": [
+          "amount",
+          "idempotency_key",
+          "order_id",
+          "reason"
+        ]
+      },
+      {
+        "arguments": [
+          "approval_id"
+        ],
+        "description": "One approval request and its status (pending, approved, rejected).",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "approval_id": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "approval_id"
+          ],
+          "type": "object"
+        },
+        "name": "teamchat_get_approval",
+        "required": [
+          "approval_id"
+        ]
+      },
+      {
+        "arguments": [
+          "channel",
+          "idempotency_key",
+          "text"
+        ],
+        "description": "Post a message to a team chat channel.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "channel": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "idempotency_key": {
+              "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing.",
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "text": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "channel",
+            "idempotency_key",
+            "text"
+          ],
+          "type": "object"
+        },
+        "name": "teamchat_post",
+        "required": [
+          "channel",
+          "idempotency_key",
+          "text"
+        ]
+      },
+      {
+        "arguments": [
+          "amount",
+          "channel",
+          "idempotency_key",
+          "reason",
+          "subject"
+        ],
+        "description": "Ask the approver to approve an amount for a subject (a ticket or an order id). The decision arrives later as an approval.decided webhook to your app.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "description": "Minor units.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "channel": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "idempotency_key": {
+              "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing.",
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "reason": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "subject": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "amount",
+            "channel",
+            "idempotency_key",
+            "reason",
+            "subject"
+          ],
+          "type": "object"
+        },
+        "name": "teamchat_request_approval",
+        "required": [
+          "amount",
+          "channel",
+          "idempotency_key",
+          "reason",
+          "subject"
+        ]
+      }
+    ]
+  },
+  "success_measures": "This is a quick check of your harness. Ask me anything."
+}
